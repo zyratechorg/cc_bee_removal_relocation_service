@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .contact-page { padding-top: 80px; padding-bottom: 100px; }
+        .form-control:focus { border-color: var(--primary-gold); box-shadow: none; }
+        .contact-info { padding: 48px; border-radius: 20px; background: var(--secondary-brown); color: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-hexagon-fill text-gold"></i>
+                BeeSafe
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Services</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Pricing</a>
+            <a href="contact.html" class="offcanvas-link active">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <div class="form-check form-switch p-0 m-0">
+                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
+                    </div>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Small Hero Section -->
+    <section class="py-5 text-center text-white d-flex align-items-center justify-content-center animate-on-scroll" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/images/home_honeycomb_texture_1775154706553.png') center/cover no-repeat; min-height: 350px; padding-top: 140px !important;">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-3" style="text-shadow: 0 4px 15px rgba(0,0,0,0.5);">Get in Touch</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-white opacity-50 text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item active text-gold" aria-current="page">Contact</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <main class="contact-page">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5 animate-on-scroll">
+                    <div class="contact-info h-100">
+                        <h2 class="display-5 mb-5">Talk to the Hivers.</h2>
+                        <div class="mb-5 d-flex gap-4">
+                            <i class="bi bi-geo-alt fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-0 text-white">Main Sanctuary</h6>
+                                <p class="opacity-50 small mb-0">123 Drone Valley, Beeville, CO 80231</p>
+                            </div>
+                        </div>
+                        <div class="mb-5 d-flex gap-4">
+                            <i class="bi bi-envelope-at fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-0 text-white">Email Address</h6>
+                                <p class="opacity-50 small mb-0">rescue@beeremover.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <i class="bi bi-telephone-outbound fs-3 text-gold"></i>
+                            <div>
+                                <h6 class="mb-1 text-white">Emergency Hotline</h6>
+                                <p class="h4 text-gold mb-0">1-800-BEE-SAVE</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-5 d-flex gap-3">
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-twitter-x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 animate-on-scroll">
+                    <div class="p-5 rounded-4 shadow-sm h-100" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+                        <h2 class="mb-5 h3">Send us a Message</h2>
+                        <form action="#">
+                            <div class="row gy-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Full Name</label>
+                                    <input type="text" class="form-control py-3" placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Email Address</label>
+                                    <input type="email" class="form-control py-3" placeholder="john@bee.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Subject</label>
+                                    <select class="form-select py-3">
+                                        <option>Request Relocation</option>
+                                        <option>Report a Swarm</option>
+                                        <option>Educational Inquiry</option>
+                                        <option>General Support</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted text-uppercase fw-bold">Your Message</label>
+                                    <textarea class="form-control py-3" rows="6" placeholder="Describe your situation..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3 mt-4 rounded-pill fw-bold text-uppercase">Relocate Now</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- RESPONSE COMMITMENT SECTION (Focus Typography) -->
+    <section class="py-5 contact-section" style="background: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-4">Tactical Speed</h6>
+                    <h2 class="display-3 fw-bold mb-4">Our Response Commitment</h2>
+                    <p class="fs-5 text-muted mb-0">In the world of urban conservation, time is the bridge between a safe rescue and a hazardous removal. Our team is committed to the most rapid humane response protocol in the industry.</p>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                                <h4 class="fw-bold mb-1">2-Hour Initial Assessment</h4>
+                                <p class="text-muted small mb-0">Direct remote evaluation of every report within two business hours of registry.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                                <h4 class="fw-bold mb-1">24-Hour Final Relocation</h4>
+                                <p class="text-muted small mb-0">Successful transition of major colonies to sanctuary biomes within one full day.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                                <h4 class="fw-bold mb-1">99% Survival Standard</h4>
+                                <p class="text-muted small mb-0">An unwavering commitment to the biological safety of every rescued pollinator.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HQ INFO SECTION (Boutique Typography) -->
+    <section class="py-5 contact-section">
+        <div class="container py-5 text-center">
+            <h6 class="text-uppercase tracking-widest text-gold mb-4">The Command Center</h6>
+            <h2 class="display-3 fw-bold mb-5">Operational Headquarters</h2>
+            <div class="row g-5 mt-4">
+                <div class="col-md-4">
+                    <div class="map-label">Tactical Location</div>
+                    <p class="fs-5 mb-0">123 Drone Valley<br>Beeville, CO 80231</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="map-label">Direct Line</div>
+                    <p class="fs-4 mb-0 fw-bold text-gold">1-800-BEE-SAVE</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="map-label">Global Registry</div>
+                    <p class="fs-5 opacity-75 mb-0">rescue@beeremover.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT MAP SECTION (Full Clear View) -->
+    <section class="contact-map-module contact-section">
+        <div class="map-viewport">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d-104.89!3d39.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQwJzEyLjAiTiAxMDTCsDUzJzI0LjAiVw!5e0!3m2!1sen!2sus!4v1234567890" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Contact sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const cObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        cObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.contact-section').forEach(section => cObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="brand-logo mb-4 text-white">
+                        <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
+                    </a>
+                    <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="blog.html" class="footer-link">Latest Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Swarm Removal</a></li>
+                        <li><a href="#" class="footer-link">Hive Extraction</a></li>
+                        <li><a href="#" class="footer-link">Structural Repair</a></li>
+                        <li><a href="#" class="footer-link">Bee Proofing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with bee conservation tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 BeeSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

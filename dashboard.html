@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        // Immediate Theme Check
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        html, body {
+            width: 100% !important;
+            overflow-x: hidden !important;
+            position: relative;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* DASHBOARD SIDEBAR */
+        .dashboard-sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .sidebar-link {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            transition: var(--transition-base);
+        }
+
+        .dashboard-close-btn {
+            display: none;
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            background: none;
+            border: none;
+            z-index: 1100;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: var(--primary-gold);
+            color: var(--secondary-brown);
+        }
+
+        /* MAIN CONTENT AREA */
+        .dashboard-main {
+            flex-grow: 1;
+            margin-left: 280px;
+            padding: 40px;
+            padding-top: 110px !important;
+            transition: var(--transition-smooth);
+            width: calc(100% - 280px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: fixed !important;
+            top: 0 !important;
+            left: 280px !important;
+            width: calc(100% - 280px) !important;
+            background: var(--bg-color) !important;
+            z-index: 999 !important;
+            margin-bottom: 0 !important;
+            backdrop-filter: blur(20px);
+            flex-wrap: nowrap !important;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.5rem !important;
+            margin: 0 !important;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 100%;
+        }
+
+        /* TRACKING MAP UI */
+        .tracking-map {
+            width: 100%;
+            height: 350px;
+            background: var(--secondary-brown);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background-image: radial-gradient(rgba(244,180,0,0.1) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        .map-pin {
+            position: absolute;
+            color: var(--primary-gold);
+            animation: pulse-pin 2s infinite;
+        }
+
+        @keyframes pulse-pin {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(244,180,0,0)); }
+            50% { transform: scale(1.2); filter: drop-shadow(0 0 15px rgba(244,180,0,0.4)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(244,180,0,0)); }
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-sidebar {
+                left: auto !important;
+                right: 0 !important;
+                transform: translateX(100%) !important;
+                border-right: none !important;
+                border-left: 1px solid var(--border-color) !important;
+            }
+            [dir="rtl"] .dashboard-sidebar {
+                left: 0 !important;
+                right: auto !important;
+                transform: translateX(-100%) !important;
+            }
+            .dashboard-main {
+                margin-left: 0 !important;
+                width: 100% !important;
+                padding: 6px !important;
+                padding-top: 80px !important;
+                overflow-x: hidden !important;
+            }
+            .dashboard-header {
+                left: 0 !important;
+                width: 100% !important;
+                padding: 12px 16px !important;
+                height: 70px;
+            }
+            .dashboard-sidebar.active {
+                transform: translateX(0) !important;
+            }
+            .hamburger-dash { display: flex !important; }
+            
+            /* Tighter Gaps & Card Scale */
+            .mb-5 { margin-bottom: 1.5rem !important; }
+            .row.g-4 { 
+                --bs-gutter-x: 0.4rem !important;
+                --bs-gutter-y: 0.85rem !important;
+            }
+            .card.p-4 { padding: 1.25rem !important; }
+            .stat-card { padding: 12px !important; gap: 12px !important; }
+            .stat-icon { width: 40px !important; height: 40px !important; }
+            .stat-icon i { font-size: 1.2rem !important; }
+            
+            /* Fluid Map Elevation */
+            .tracking-map { height: 280px !important; }
+            .p-3.bg-dark.rounded-3 { font-size: 0.6rem !important; padding: 10px !important; }
+            
+            .dashboard-close-btn { display: block !important; }
+        }
+
+        .hamburger-dash {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger-dash span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: var(--transition-base);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 767px) {
+            #messages-tab .d-flex.flex-column {
+                height: auto !important;
+                min-height: 85vh !important;
+            }
+            #messages-tab .card {
+                border-radius: 20px !important;
+                margin-top: 10px;
+            }
+            .dashboard-header {
+                padding: 12px 16px !important;
+            }
+            .dashboard-header h2 {
+                font-size: 1.2rem !important;
+            }
+            .list-group-item {
+                padding: 1rem !important;
+            }
+            /* Simplified Mobile Chat Padding & Type */
+            #messages-tab .p-4 {
+                padding: 1.1rem !important;
+            }
+            #messages-tab h5 {
+                font-size: 1rem !important;
+            }
+            #messages-tab p, 
+            #messages-tab input, 
+            #messages-tab button.fw-bold {
+                font-size: 0.82rem !important;
+            }
+            #messages-tab .rounded-4 {
+                padding: 0.75rem 1rem !important;
+                margin-bottom: 0.5rem !important;
+                border-radius: 18px !important;
+            }
+            /* Ensure single-line input on mobile */
+            #messages-tab .input-group {
+                flex-wrap: nowrap !important;
+            }
+            #messages-tab .input-group .btn {
+                width: auto !important;
+                margin-bottom: 0 !important;
+                padding: 0.5rem 1.5rem !important;
+            }
+            #messages-tab .input-group input {
+                flex-grow: 1 !important;
+            }
+        }
+
+        /* TEXT CONTRAST FIXES FOR DARK THEME */
+        [data-theme="dark"] .text-muted {
+            color: #B5A496 !important; /* Brighter muted text for readability */
+        }
+        
+        [data-theme="dark"] .form-select,
+        [data-theme="dark"] .form-control {
+            background-color: var(--secondary-brown) !important;
+            color: #FFF !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .analytics-chart-mock {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        [data-theme="dark"] .bg-success-soft {
+            background: rgba(40, 167, 69, 0.2) !important;
+            color: #28a745 !important;
+        }
+
+        [data-theme="dark"] .bar-item:not([style*="var(--primary-gold)"]) {
+            background: rgba(244, 180, 0, 0.25) !important; /* Increase bar visibility */
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+        <!-- Mobile Close Button -->
+        <button class="dashboard-close-btn" onclick="document.getElementById('dashboard-sidebar').classList.remove('active')" title="Close Menu">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo mb-5">
+            <i class="bi bi-hexagon-fill text-gold"></i>
+            BeeSafe
+        </a>
+
+        <div class="flex-grow-1">
+            <a href="#" class="sidebar-link active" onclick="switchTab('overview')">
+                <i class="bi bi-grid"></i> Overview
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('bookings')">
+                <i class="bi bi-calendar3"></i> My Rescues
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('tracking')">
+                <i class="bi bi-geo-alt"></i> Live Tracking
+            </a>
+            <a href="#" class="sidebar-link" onclick="switchTab('messages')">
+                <i class="bi bi-chat-dots"></i> Conversations
+            </a>
+        </div>
+
+        <div class="mt-auto">
+            <a href="login.html" class="sidebar-link text-danger border-top border-secondary pt-3">
+                <i class="bi bi-box-arrow-left"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Top Header Navigation -->
+        <header class="dashboard-header animate-on-scroll">
+            <h2 class="fw-bold">Dashboard</h2>
+            <div class="d-flex align-items-center gap-2">
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Switch">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <!-- Mobile Sidebar Toggle (3 lines / opens from right) -->
+                <button class="hamburger-dash d-lg-none" onclick="document.getElementById('dashboard-sidebar').classList.add('active')" title="Open Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div id="overview-tab" class="tab-content animate-on-scroll">
+            <div class="welcome-message mb-4 px-1">
+                <h3 class="fw-bold mb-1" style="color: var(--text-color);">Welcome back, Alex!</h3>
+                <p class="text-muted small mb-0">Monitoring your hive relocation impact and conservation statistics.</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);"><i class="bi bi-bug fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">12,450</h2>
+                            <p class="text-muted small mb-0">Bees Saved</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);"><i class="bi bi-geo fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">2 active</h2>
+                            <p class="text-muted small mb-0">Relocations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="width: 48px; height: 48px; background: var(--hover-overlay); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-gold);"><i class="bi bi-award fs-4"></i></div>
+                        <div>
+                            <h2 class="h5 mb-0">Elite</h2>
+                            <p class="text-muted small mb-0">Protector Rank</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">Conservation Analytics</h4>
+                            <select class="form-select w-auto btn-sm rounded-pill border-secondary border-opacity-25" style="font-size: 0.8rem;">
+                                <option>Last 6 Months</option>
+                                <option>Year to Date</option>
+                            </select>
+                        </div>
+                        <!-- Analytics Graphic Mirroring (High-Prestige Graph Placeholder) -->
+                        <div class="analytics-chart-mock p-4 rounded-4 position-relative overflow-hidden mb-4" style="height: 300px; background: rgba(0,0,0,0.03); display: flex; align-items: flex-end; gap: 10px;">
+                            <div class="bar-item flex-grow-1" style="height: 40%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;"></div>
+                            <div class="bar-item flex-grow-1" style="height: 65%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;"></div>
+                            <div class="bar-item flex-grow-1" style="height: 85%; background: var(--primary-gold); border-radius: 8px 8px 1px 1px;"></div>
+                            <div class="bar-item flex-grow-1" style="height: 55%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;"></div>
+                            <div class="bar-item flex-grow-1" style="height: 95%; background: var(--primary-gold); border-radius: 8px 8px 1px 1px;"></div>
+                            <div class="bar-item flex-grow-1" style="height: 75%; background: var(--hover-overlay); border-radius: 8px 8px 1px 1px;"></div>
+                        </div>
+                        <div class="row text-center mt-3 g-2">
+                            <div class="col-4"><p class="text-muted small mb-0">Total Survival Rate</p><h5 class="fw-bold">98.4%</h5></div>
+                            <div class="col-4"><p class="text-muted small mb-0">Units Deployed</p><h5 class="fw-bold">124</h5></div>
+                            <div class="col-4"><p class="text-muted small mb-0">Eco-Points</p><h5 class="fw-bold">12,450</h5></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <h4 class="mb-4">Past Missions</h4>
+                        <div class="timeline-simple">
+                            <div class="d-flex gap-3 mb-4 pb-4 border-bottom border-secondary">
+                                <div class="bg-success-soft p-2 rounded" style="background: rgba(25, 135, 84, 0.1); color: #198754;"><i class="bi bi-calendar-check"></i></div>
+                                <div>
+                                    <h6 class="mb-1">Home Relocation #102</h6>
+                                    <p class="small text-muted mb-0">Success.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-secondary w-100 mt-auto rounded-pill">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- My Rescues Tab -->
+        <div id="bookings-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-12">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm" style="background: var(--card-bg);">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                            <h4 class="mb-0">Active & Historical Rescues</h4>
+                            <button class="btn btn-primary rounded-pill btn-sm">Report New Swarm</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle" style="color: var(--text-color);">
+                                <thead class="border-light opacity-50">
+                                    <tr>
+                                        <th>Rescue ID</th>
+                                        <th>Location</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="fw-bold">#102</span></td>
+                                        <td>Urban Orchard, Central Park</td>
+                                        <td>2024-03-28</td>
+                                        <td><span class="badge bg-success-subtle text-success rounded-pill px-3">Completed</span></td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Details</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#142</span></td>
+                                        <td>Rooftop Terrace, Soho</td>
+                                        <td>2024-04-02</td>
+                                        <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 text-gold">En Route</span></td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Track</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">#145</span></td>
+                                        <td>Underground Station, Kings Cross</td>
+                                        <td>2024-04-05</td>
+                                        <td><span class="badge bg-warning-subtle text-warning rounded-pill px-3">Scheduled</span></td>
+                                        <td><button class="btn btn-link btn-sm text-gold">Modify</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Tracking Tab -->
+        <div id="tracking-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-lg-8">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <h4 class="mb-4">Unit Radar Tracking</h4>
+                        <div class="tracking-map" style="height: 450px;">
+                            <div class="map-pin" style="top: 25%; left: 35%;"><i class="bi bi-geo-alt-fill fs-2"></i></div>
+                            <div class="map-pin" style="top: 55%; left: 65%;"><i class="bi bi-truck fs-1 text-white"></i></div>
+                            <!-- Extra Unit Data -->
+                            <div class="position-absolute bottom-0 start-0 m-4 p-3 bg-dark rounded-3 shadow text-white small opacity-75">
+                                Unit Velocity: 45km/h <br>
+                                Environment: Stable 24°C
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm h-100" style="background: var(--card-bg);">
+                        <h4 class="mb-4">Telemetry Logs</h4>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="p-3 rounded-3" style="background: var(--hover-overlay);">
+                                <p class="text-muted small mb-1">08:42 AM</p>
+                                <p class="mb-0 fw-medium">Unit 42 reached perimeter zone Alpha.</p>
+                            </div>
+                            <div class="p-3 rounded-3" style="background: var(--hover-overlay);">
+                                <p class="text-muted small mb-1">08:50 AM</p>
+                                <p class="mb-0 fw-medium">Thermal diagnostics initialized.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary w-100 mt-auto rounded-pill mt-4">Full Log Export</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversations Tab -->
+        <div id="messages-tab" class="tab-content" style="display: none;">
+            <div class="row g-4 overflow-hidden">
+                <div class="col-12">
+                    <div class="card border-0 rounded-4 shadow-sm" style="background: var(--card-bg); overflow: hidden;">
+                        <div class="d-flex flex-column" style="height: 600px;">
+                            <!-- Simplified Header -->
+                            <div class="chat-header p-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-0 fw-bold">Mission Control Chat</h5>
+                                    <p class="text-muted small mb-0">Active: Specialist #42</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Responsive Chat Area -->
+                            <div class="chat-body flex-grow-1 p-4" style="overflow-y: auto; background: rgba(0,0,0,0.01);">
+                                <div class="mb-5 text-center px-4"><span class="px-3 py-1 rounded-pill small opacity-50" style="background: var(--hover-overlay); font-size: 0.75rem;">Mission Log: Sector Soho 42</span></div>
+                                
+                                <!-- Minimalist Bubbles -->
+                                <div class="d-flex gap-3 mb-4">
+                                    <div class="p-3 rounded-4 shadow-sm" style="max-width: 80%; background: var(--hover-overlay);">
+                                        <p class="mb-0">Requesting immediate coordination for structural extraction of Queen. Thermal readings are fluctuating.</p>
+                                        <span class="d-block text-end small opacity-50 mt-1" style="font-size: 0.65rem;">09:41 AM</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-end mb-4">
+                                    <div class="p-3 rounded-4 shadow-sm text-dark" style="max-width: 80%; background: var(--primary-gold);">
+                                        <p class="mb-0 fw-medium">Copy that. Thermal support is being redirected. ETA 4 mins.</p>
+                                        <span class="d-block text-end small opacity-50 mt-1 text-dark" style="font-size: 0.65rem;">09:42 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simplified Input -->
+                            <div class="p-4 border-top border-secondary">
+                                <div class="input-group">
+                                    <input type="text" class="form-control rounded-pill-start bg-light border-0 px-4" placeholder="Send tactical command...">
+                                    <button class="btn btn-primary rounded-pill-end px-5 fw-bold">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

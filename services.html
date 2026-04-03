@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .services-page { padding-top: 150px; padding-bottom: 100px; }
+
+        /* HOVER GLOW + RIPPLE */
+        .service-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 40px rgba(244, 180, 0, 0.15);
+        }
+
+        .service-img-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            z-index: 2;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(244, 180, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            pointer-events: none;
+        }
+
+        .service-card:hover .ripple-effect { width: 300%; height: 300%; }
+        .service-card h3, .service-card p { z-index: 2; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-hexagon-fill text-gold"></i>
+                BeeSafe
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link active">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link active">Services</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Pricing</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <div class="form-check form-switch p-0 m-0">
+                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
+                    </div>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Services Header -->
+    <main class="services-page" style="padding-top: 160px;">
+        <div class="container">
+            <div class="text-center mb-5 pb-5 animate-on-scroll">
+                <h6 class="text-uppercase tracking-widest mb-4 text-gold fw-bold">Professional Support</h6>
+                <h1 class="display-2 mb-4">Humane Services at Scale</h1>
+                <p class="mx-auto fs-5 text-muted mb-5" style="max-width: 700px;">Every relocation is managed with the scientific care and ecological ethics our pollinators deserve. We bridge the gap between human comfort and biological necessity.</p>
+                
+                <!-- Hero Counter Stats (Centered) -->
+                <div class="row g-4 justify-content-center mt-5">
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                            <h2 class="display-5 fw-bold text-dark mb-1">12k+</h2>
+                            <p class="text-muted small text-uppercase tracking-widest mb-0">Hives Saved</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                            <h2 class="display-5 fw-bold text-dark mb-1">500+</h2>
+                            <p class="text-muted small text-uppercase tracking-widest mb-0">Active Experts</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                            <h2 class="display-5 fw-bold text-dark mb-1">100%</h2>
+                            <p class="text-muted small text-uppercase tracking-widest mb-0">Safe Relocation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-5">
+                <!-- SERVICE TILES WITH IMAGES ONLY -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/rescue.png" class="service-img-thumb" alt="Swarm">
+                        <h3>Swarm Removal</h3>
+                        <p class="text-muted small">Immediate capture and safe deposit of migrating swarms to our conservation facility.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/relocation.png" class="service-img-thumb" alt="Relocation">
+                        <h3>Hive Relocation</h3>
+                        <p class="text-muted small">Complete structural extraction and relocation of established colonies in walls or attics.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll" style="transition-delay: 300ms;">
+                    <div class="service-card">
+                        <div class="ripple-effect"></div>
+                        <img src="assets/images/hero.png" class="service-img-thumb" alt="Rescue">
+                        <h3>Bee Rescue</h3>
+                        <p class="text-muted small">Rejuvenation and support for injured or weakened colonies across metropolitan areas.</p>
+                        <a href="contact.html" class="btn btn-outline-primary btn-sm mt-auto rounded-pill px-4 text-gold border-gold">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: REMOVAL TECH (Bottom Reveal) -->
+    <section class="removal-tech-module services-section">
+        <div class="container">
+            <div class="tech-container">
+                <div class="text-center mb-5 text-white">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-3">Diagnostic Precision</h6>
+                    <h2 class="display-3 fw-bold">Structural Identification</h2>
+                    <p class="fs-5 opacity-75 mx-auto" style="max-width: 700px;">We utilize high-resolution thermal imaging to map colony architecture behind solid structures, ensuring a zero-damage, non-invasive extraction plan.</p>
+                </div>
+                <div class="tech-image-wrap">
+                    <img src="assets/images/structural_bee_extraction_thermal_1775153917224.png" alt="Thermal Imaging">
+                </div>
+                <div class="tech-content-layer">
+                    <div class="tech-card">
+                        <h4 class="mb-3">Thermal Mapping</h4>
+                        <p class="opacity-75 small">Pinpointing the thermal core of the hive to identify the queen's location before any physical intervention.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4 class="mb-3">Acoustic Analysis</h4>
+                        <p class="opacity-75 small">Monitoring hive frequency to determine colony size and activity levels during the relocation process.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4 class="mb-3">Precision Access</h4>
+                        <p class="opacity-75 small">Targeted entry points that minimize structural impact and preserve the integrity of your property.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: REHAB CARE (Circular Mask) -->
+    <section class="rehab-care-module services-section">
+        <div class="container">
+            <div class="rehab-grid">
+                <div class="rehab-image-mask">
+                    <img src="assets/images/bee_rehabilitation_quarantine_modern_1775153934934.png" alt="Bee Rehabilitation">
+                </div>
+                <div class="rehab-content">
+                    <h6 class="text-uppercase text-gold tracking-widest mb-4">Biological Care</h6>
+                    <h2 class="display-3 fw-bold mb-4">Colony Rehabilitation</h2>
+                    <p class="fs-5 text-muted mb-5">Relocated colonies undergo a rigorous health screening and nutritional support phase. In our sterile laboratory environments, we ensure every worker bee is primed for success in their new sanctuary habitat.</p>
+                    <div class="d-flex flex-column gap-4 text-muted">
+                        <div class="border-start border-gold ps-4 py-2">
+                            <h5 class="text-dark fw-bold mb-1">Micro-Nutritional Boost</h5>
+                            <p class="mb-0 small">Specialized supplements that restore colony vitality post-removal.</p>
+                        </div>
+                        <div class="border-start border-gold ps-4 py-2">
+                            <h5 class="text-dark fw-bold mb-1">Health Screening</h5>
+                            <p class="mb-0 small">Comprehensive parasite and pathogen checks to ensure sanctuary safety.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: APIARY VISION (Full Width Drift) -->
+    <section class="apiary-vision-full services-section">
+        <div class="vision-bg">
+            <img src="assets/images/sustainable_apiary_modern_wood_architecture_1775153953057.png" alt="Sustainable Apiary">
+        </div>
+        <div class="vision-overlay"></div>
+        <div class="vision-content-module">
+            <h6 class="text-uppercase text-gold tracking-widest mb-4">The Next Frontier</h6>
+            <h2 class="display-3 fw-bold mb-4">Sustainable Sanctuaries</h2>
+            <p class="fs-4 opacity-75 mb-5">We are not just moving bees—we are designing their future. Our architecturally-led apiary projects create permanent, safe corridors for pollination across private and public sectors.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Invest in the Future</a>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Services sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const sObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        sObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.services-section').forEach(section => sObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="brand-logo mb-4 text-white">
+                        <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
+                    </a>
+                    <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="blog.html" class="footer-link">Latest Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Swarm Removal</a></li>
+                        <li><a href="#" class="footer-link">Hive Extraction</a></li>
+                        <li><a href="#" class="footer-link">Structural Repair</a></li>
+                        <li><a href="#" class="footer-link">Bee Proofing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with bee conservation tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 BeeSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .pricing-page {
+            padding-top: 150px;
+            padding-bottom: 100px;
+        }
+
+        /* BLUR REVEAL */
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            filter: blur(8px);
+            opacity: 0.5;
+            transform: scale(0.9);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.revealed {
+            filter: blur(0);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .price-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--secondary-brown);
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-value span { font-size: 1.5rem; margin-right: 4px; }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 32px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ESTIMATOR */
+        .estimator-box {
+            background-color: var(--secondary-brown);
+            color: #fff;
+            padding: 64px;
+            border-radius: 32px;
+            margin-top: 100px;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background: var(--primary-gold);
+        }
+
+        .bg-primary-gold {
+            background-color: var(--primary-gold) !important;
+            color: var(--secondary-brown) !important;
+            box-shadow: 0 4px 15px rgba(244, 180, 0, 0.3);
+        }
+
+        /* Responsive Fix for Overlapping Cards */
+        .pricing-row {
+            margin-bottom: 80px !important;
+        }
+
+        @media (min-width: 992px) {
+            .pricing-card.featured {
+                transform: scale(1.05);
+                z-index: 2;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            .pricing-card.featured {
+                transform: scale(1.01);
+                margin: 20px 0;
+                z-index: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-hexagon-fill text-gold"></i>
+                BeeSafe
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link active">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Services</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Pricing</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <div class="form-check form-switch p-0 m-0">
+                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
+                    </div>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <main class="pricing-page">
+        <div class="container">
+            <div class="text-center mb-5 animate-on-scroll">
+                <h6 class="text-uppercase tracking-wide mb-3" style="color: var(--primary-gold);">Simple & Fair</h6>
+                <h2 class="display-3">Humane Solutions for Every Need</h2>
+                <div class="d-flex justify-content-center mt-4">
+                    <div class="btn-group p-1 bg-color rounded-pill" style="background: rgba(43,29,19,0.05);">
+                        <button class="btn btn-primary rounded-pill px-4">Residential</button>
+                        <button class="btn btn-transparent text-muted rounded-pill px-4">Commercial</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-5 pricing-row">
+                <div class="col-lg-4">
+                    <div class="pricing-card" id="card-1">
+                        <h4 class="mb-3">Swarm Capture</h4>
+                        <p class="text-muted small">Standard migrating swarm removal from reachable surfaces.</p>
+                        <div class="price-value"><span>$</span>149</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Removal within 4 hours</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Environment Transport</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Queen Discovery Guard</li>
+                        </ul>
+                        <a href="booking.html" class="btn btn-outline-secondary w-100 rounded-pill py-3 mt-auto">Selection Basic Plan</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="pricing-card revealed border-gold featured" id="card-2" style="border: 2px solid var(--primary-gold);">
+                        <span class="badge position-absolute top-0 start-50 translate-middle bg-primary-gold py-2 px-4 rounded-pill text-uppercase fw-bold">MOST POPULAR</span>
+                        <h4 class="mb-3">Hive Extraction</h4>
+                        <p class="text-muted small">Complete colony relocation from inside wall/roof structures.</p>
+                        <div class="price-value"><span>$</span>299</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Thermal Cavity Mapping</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Specialized Extraction</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> 1-Year Proofing Guarantee</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Post-Relocation Clean</li>
+                        </ul>
+                        <a href="booking.html" class="btn btn-primary w-100 rounded-pill py-3 mt-auto">Select Full Rescue</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="pricing-card" id="card-3">
+                        <h4 class="mb-3">Structural Proofing</h4>
+                        <p class="text-muted small">Comprehensive sealing and organic deterrent installation.</p>
+                        <div class="price-value"><span>$</span>199</div>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Full Perimiter Inspection</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Honeycomb Odor Sealing</li>
+                            <li><i class="bi bi-check-circle-fill" style="color: var(--primary-gold);"></i> Chemical-Free Proofing</li>
+                        </ul>
+                        <a href="booking.html" class="btn btn-outline-secondary w-100 rounded-pill py-3 mt-auto">Get Started</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estimator -->
+            <div class="estimator-box animate-on-scroll mt-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="display-5 mb-4">Price Estimator</h2>
+                        <p class="opacity-75 mb-5">Adjust the sliders to get a custom quote for your specific situation.</p>
+                        
+                        <div class="mb-4">
+                            <label class="form-label d-flex justify-content-between mb-3">
+                                <span>Relocation distance (Miles)</span>
+                                <span class="fw-bold" id="dist-val">15 mi</span>
+                            </label>
+                            <input type="range" class="form-range" min="1" max="100" value="15" id="dist-range">
+                        </div>
+                        <div class="mb-5">
+                            <label class="form-label d-flex justify-content-between mb-3">
+                                <span>Estimated Swarm Size (Kilo-Bees)</span>
+                                <span class="fw-bold" id="size-val">10k</span>
+                            </label>
+                            <input type="range" class="form-range" min="1" max="50" value="10" id="size-range">
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <div class="p-5 rounded-4 bg-white text-dark text-center shadow-lg">
+                            <h4 class="mb-3 text-muted">Estimated Total</h4>
+                            <div class="display-2 fw-bold mb-4" id="total-price">$0</div>
+                            <p class="small text-muted mb-5">Includes basic structural repair & relocate.</p>
+                            <a href="booking.html" class="btn btn-primary w-100 py-3 text-uppercase fw-bold">Proceed with Estimate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: PRICING ROI (Split Meet) -->
+    <section class="pricing-roi-module pricing-section">
+        <div class="container">
+            <div class="roi-container">
+                <div class="roi-img-side">
+                    <img src="assets/images/bee_observation_nature_macro_pure_1775154437828.png" alt="Ecological ROI">
+                </div>
+                <div class="roi-text-side">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-4">Investment in Nature</h6>
+                    <h2 class="display-3 fw-bold mb-4">The Ecological ROI</h2>
+                    <p class="fs-5 opacity-75 mb-5">Your investment goes beyond simple relocation. Every project funds the expansion of our national sanctuary network, ensuring that the pollinators we save today continue to thrive for decades. This is an investment in the baseline health of our entire ecosystem.</p>
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <h4 class="fw-bold text-gold mb-1">500+</h4>
+                            <p class="small text-uppercase tracking-wider">Sanctuary Acres Funded</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="fw-bold text-gold mb-1">100%</h4>
+                            <p class="small text-uppercase tracking-wider">Humane Reinvestment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PRICING ENTERPRISE HUB (Strictly Unique) -->
+    <section class="pricing-enterprise-hub pricing-section">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-gold tracking-widest mb-4">Enterprise & Estate</h6>
+            <h2 class="display-3 fw-bold mb-4">The Bespoke Architectural Tier</h2>
+            <p class="fs-5 opacity-75 mb-5 mx-auto" style="max-width: 800px;">For historical landmarks, massive estates, and corporate ecosystems, we provide a holistic conservation partnership that scales with your property's ecological and architectural legacy.</p>
+            
+            <div class="enterprise-grid">
+                <!-- Feature 1 -->
+                <div class="enterprise-feature-card">
+                    <i class="bi bi-shield-check"></i>
+                    <h4>Strategic Audits</h4>
+                    <p>Annual comprehensive mapping of your estate's biological health, identifying priority corridors for pollinator stability.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="enterprise-feature-card">
+                    <i class="bi bi-headset"></i>
+                    <h4>Priority Channel</h4>
+                    <p>Direct, 24/7 access to your dedicated regional lead and on-call response teams for immediate, high-stakes relocations.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="enterprise-feature-card">
+                    <i class="bi bi-bank"></i>
+                    <h4>Legacy Planning</h4>
+                    <p>Architecturally integrated on-site sanctuaries that serve as physical beacons of your property's commitment to stewardship.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="enterprise-feature-card">
+                    <i class="bi bi-globe2"></i>
+                    <h4>Portfolio Sync</h4>
+                    <p>Standardized conservation protocols and reporting across your entire national or global real estate portfolio.</p>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4">
+                <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Request Corporate Prospectus</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Pricing sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const pObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        pObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.pricing-section').forEach(section => pObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="brand-logo mb-4 text-white">
+                        <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
+                    </a>
+                    <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="blog.html" class="footer-link">Latest Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Swarm Removal</a></li>
+                        <li><a href="#" class="footer-link">Hive Extraction</a></li>
+                        <li><a href="#" class="footer-link">Structural Repair</a></li>
+                        <li><a href="#" class="footer-link">Bee Proofing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with bee conservation tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 BeeSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Pricing Card Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.pricing-card').forEach(card => observer.observe(card));
+
+        // Estimator Logic
+        const distRange = document.getElementById('dist-range');
+        const sizeRange = document.getElementById('size-range');
+        const totalPrice = document.getElementById('total-price');
+
+        function updateEstimate() {
+            const distVal = parseInt(distRange.value);
+            const sizeVal = parseInt(sizeRange.value);
+            
+            document.getElementById('dist-val').innerText = `${distVal} mi`;
+            document.getElementById('size-val').innerText = `${sizeVal}k`;
+            
+            const total = 100 + (distVal * 2) + (sizeVal * 3);
+            totalPrice.innerText = `$${total}`;
+        }
+
+        distRange.addEventListener('input', updateEstimate);
+        sizeRange.addEventListener('input', updateEstimate);
+        updateEstimate();
+    </script>
+</body>
+</html>

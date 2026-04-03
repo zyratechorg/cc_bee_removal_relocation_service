@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .gallery-page {
+            padding-top: 150px;
+            padding-bottom: 100px;
+        }
+
+        /* ZOOM + SOFT BLUR REVEAL */
+        .gallery-item {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--card-bg);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            filter: blur(5px) scale(0.95);
+            opacity: 0.3;
+        }
+
+        .gallery-item.revealed {
+            filter: blur(0) scale(1);
+            opacity: 1;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(244, 180, 0, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 32px;
+            opacity: 0;
+            transition: var(--transition-base);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h5 { color: var(--secondary-brown); font-weight: 700; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-hexagon-fill text-gold"></i>
+                BeeSafe
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link active">Gallery</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Services</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link active">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Pricing</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <div class="form-check form-switch p-0 m-0">
+                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
+                    </div>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <main class="gallery-page">
+        <div class="container">
+            <div class="text-center mb-5 animate-on-scroll">
+                <h6 class="text-uppercase tracking-wide mb-3" style="color: var(--primary-gold);">Success Stories</h6>
+                <h2 class="display-3">Witness Our Rescue Missions</h2>
+                <p class="mx-auto fs-5 text-muted" style="max-width: 600px;">Every photo represents a colony relocated to safety and a home protected humane way.</p>
+            </div>
+
+            <div class="row g-4 mt-5">
+                <!-- Gallery items -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-1">
+                        <img src="assets/images/gal_spring_swarm_1775184607351.png" class="gallery-img" alt="Spring Swarm Capture">
+                        <div class="gallery-overlay">
+                            <h5>Spring Swarm Capture</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-2">
+                        <img src="assets/images/gal_structural_extraction_1775184624701.png" class="gallery-img" alt="Structural Extraction">
+                        <div class="gallery-overlay">
+                            <h5>Structural Extraction</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-3">
+                        <img src="assets/images/gal_forest_sanctuary_1775184644092.png" class="gallery-img" alt="Forest Sanctuary">
+                        <div class="gallery-overlay">
+                            <h5>Forest Sanctuary</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-4">
+                        <img src="assets/images/gal_queen_discovery_1775184663357.png" class="gallery-img" alt="Healthy Queen Discovery">
+                        <div class="gallery-overlay">
+                            <h5>Healthy Queen Discovery</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-5">
+                        <img src="assets/images/gal_tree_hollow_rescue_1775184683158.png" class="gallery-img" alt="Tree Hollow Rescue">
+                        <div class="gallery-overlay">
+                            <h5>Tree Hollow Rescue</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item" id="gal-6">
+                        <img src="assets/images/gal_metropolitan_response_v2_1775184706553.png" class="gallery-img" alt="Metropolitan Response">
+                        <div class="gallery-overlay">
+                            <h5>Metropolitan Response</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: MACRO DETAIL (Focus Mask) -->
+    <section class="gallery-macro-module gallery-section">
+        <div class="container">
+            <div class="row mb-5 justify-content-center">
+                <div class="col-lg-8">
+                    <h6 class="text-uppercase tracking-widest text-gold mb-3">The Scientific Lens</h6>
+                    <h2 class="display-3 fw-bold mb-4">Microscopic Integrity</h2>
+                    <p class="fs-5 opacity-75 mb-5">We observe the fundamental building blocks of nature. Through extreme magnification, our experts verify the structural health and behavioral purity of every rescued colony.</p>
+                </div>
+            </div>
+            <div class="macro-img-wrap mb-5">
+                <img src="assets/images/macro_bee_wing_crystalline_detail_1775154738241.png" alt="Macro Wing Detail">
+                <div class="macro-stats-overlay">
+                    <div class="row align-items-center">
+                        <div class="col-md-8 text-start">
+                            <h4 class="fw-bold mb-2">Crystalline Structure</h4>
+                            <p class="opacity-75 mb-0 small">Observing the iridescent patterns of a honey bee's wing to ensure colony purity and health during relocation.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <span class="display-6 fw-bold">800x</span>
+                            <p class="small text-uppercase tracking-wider mb-0">Magnification</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 mt-5">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border border-light text-start shadow-sm" style="background: var(--card-bg); color: var(--text-color);">
+                        <h5 class="fw-bold text-gold mb-2">Genetic Purity</h5>
+                        <p class="small opacity-75 mb-0">Mapping the inherited traits of residential swarms to guide sanctuary integration.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border border-light text-start shadow-sm" style="background: var(--card-bg); color: var(--text-color);">
+                        <h5 class="fw-bold text-gold mb-2">Structural Health</h5>
+                        <p class="small opacity-75 mb-0">Analyzing chitinous density to evaluate the impact of urban pesticides.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border border-light text-start shadow-sm" style="background: var(--card-bg); color: var(--text-color);">
+                        <h5 class="fw-bold text-gold mb-2">Thermal Drift</h5>
+                        <p class="small opacity-75 mb-0">Tracking the internal hive temperature stability during the relocation window.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 3: THE INFINITE SANCTUARY (Strictly Unique) -->
+    <section class="gallery-infinite-sanctuary gallery-section">
+        <div class="container">
+            <div class="sanctuary-triptych">
+                <img src="assets/images/gallery_sanctuary_horizon_1775184970645.png" alt="Infinite Sanctuary" class="sanctuary-img">
+                <div class="sanctuary-overlay-content">
+                    <h6 class="text-uppercase text-gold tracking-widest mb-4">The Final Chapter</h6>
+                    <h2 class="display-3 fw-bold mb-4">The Infinite Sanctuary</h2>
+                    <p class="fs-5 opacity-75 mb-0" style="max-width: 600px;">Our work ends where nature begins. We visualize a world where conservation is woven into every landscape, creating permanent safe havens for the future of flight.</p>
+                    
+                    <div class="sanctuary-stats">
+                        <!-- Stat 1 -->
+                        <div class="sanctuary-stat-item">
+                            <h4>500km</h4>
+                            <p>Impact Radius</p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="sanctuary-stat-item">
+                            <h4>12k+</h4>
+                            <p>Hectares Restored</p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="sanctuary-stat-item">
+                            <h4>Global</h4>
+                            <p>Flight Corridors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Scale the Mission</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // High-Prestige Reveal Observer for Gallery sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const gObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        gObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.gallery-section').forEach(section => gObserver.observe(section));
+        });
+    </script>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="brand-logo mb-4 text-white">
+                        <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
+                    </a>
+                    <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="blog.html" class="footer-link">Latest Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Swarm Removal</a></li>
+                        <li><a href="#" class="footer-link">Hive Extraction</a></li>
+                        <li><a href="#" class="footer-link">Structural Repair</a></li>
+                        <li><a href="#" class="footer-link">Bee Proofing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with bee conservation tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 BeeSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Gallery Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.gallery-item').forEach(item => observer.observe(item));
+    </script>
+</body>
+</html>

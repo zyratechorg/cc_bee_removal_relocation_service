@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | BeeSafe - Humane Bee Relocation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* HOME 2 SPECIFIC STYLES */
+        .hero-2 {
+            position: relative;
+            background-color: #0F0B08;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+            min-height: 100vh;
+        }
+
+        .hexagon-reveal {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 70%;
+            height: 100%;
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+            overflow: hidden;
+            background: #000;
+            animation: hex-reveal-v2 2s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 1;
+        }
+
+        /* Multilayer Cinematic Depth (V2) */
+        .cinematic-base {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: url('assets/images/bee_pollinating_macro_natural_1775153366722.png');
+            background-size: cover;
+            background-position: center;
+            filter: contrast(1.1) brightness(0.7) saturate(1.1);
+            animation: cinematicDriftV2 40s linear infinite alternate;
+            will-change: transform;
+        }
+
+        .cinematic-rays {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(245, 179, 1, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 90% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+            mix-blend-mode: color-dodge;
+            animation: lightPulse 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .pollen-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.8;
+            mix-blend-mode: screen;
+        }
+
+        .cinematic-vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 50%, #0F0B08 0%, transparent 65%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes hex-reveal-v2 {
+            from { clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%); transform: scale(1.2) translateX(100px); }
+            to { clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%); transform: scale(1) translateX(0); }
+        }
+
+        @keyframes cinematicDriftV2 {
+            0% { transform: scale(1.05) translate(0, 0); }
+            100% { transform: scale(1.25) translate(-3%, -2%); }
+        }
+
+        @keyframes lightPulse {
+            0% { opacity: 0.4; filter: blur(5px); transform: scale(1); }
+            100% { opacity: 1; filter: blur(12px); transform: scale(1.2); }
+        }
+
+        .count-badge {
+            background: var(--primary-gold);
+            color: var(--secondary-brown);
+            padding: 12px 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(245, 179, 1, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left: Brand -->
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-hexagon-fill text-gold"></i>
+                BeeSafe
+            </a>
+            
+            <!-- Center: Menus (Hidden on Mobile) -->
+            <nav class="nav-center">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link active">Home 2</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right: Actions (Hidden on Mobile) -->
+            <div class="nav-right">
+                <a href="dashboard.html" class="theme-toggle" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                </a>
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+                    <i class="bi bi-translate"></i>
+                </button>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
+            </div>
+
+            <!-- Hamburger (Visible on Mobile/Tablet) -->
+            <button id="hamburger" class="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div id="offcanvas-backdrop" class="offcanvas-backdrop"></div>
+    <div id="offcanvas-menu" class="offcanvas-menu">
+        <button id="offcanvas-close" class="offcanvas-close" aria-label="Close Menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <a href="index.html" class="brand-logo mb-5"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
+        
+        <div class="offcanvas-links mb-5">
+            <a href="index.html" class="offcanvas-link">Home</a>
+            <a href="home-2.html" class="offcanvas-link active">Home 2</a>
+            <a href="services.html" class="offcanvas-link">Services</a>
+            <a href="about.html" class="offcanvas-link">About</a>
+            <a href="gallery.html" class="offcanvas-link">Gallery</a>
+            <a href="pricing.html" class="offcanvas-link">Pricing</a>
+            <a href="contact.html" class="offcanvas-link">Contact</a>
+        </div>
+
+        <!-- Utility Actions Below Contact Menu -->
+        <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="d-flex align-items-center justify-content-between mb-4 flex-nowrap">
+                <div class="d-flex gap-4 align-items-center flex-nowrap">
+                    <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
+                    <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+                    <div class="form-check form-switch p-0 m-0">
+                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
+                    </div>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-2 animate-on-scroll">
+        <div class="hexagon-reveal">
+            <div class="cinematic-base" id="hero-parallax-bg"></div>
+            <div class="cinematic-rays"></div>
+            <canvas class="pollen-particles" id="pollenCanvas"></canvas>
+            <div class="cinematic-vignette"></div>
+        </div>
+        <div class="container position-relative z-10" style="z-index: 2;">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="count-badge">Over 500+ Active Rescuers</div>
+                    <h1 class="display-3 text-white mb-4">Dedicated to Saving Our Honey Bees.</h1>
+                    <p class="lead text-white-50 mb-5 fs-5">Professional bee removal and relocation for residential and commercial properties. We don't just solve your problem—we help nature.</p>
+                    <div class="d-flex gap-3">
+                        <a href="booking.html" class="btn btn-primary btn-lg">Rescue Request</a>
+                        <a href="services.html" class="btn btn-outline-light btn-lg rounded-pill px-5">How It Works</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: RESCUE TRACK (Vertical Meeting) -->
+    <section class="rescue-track home2-section">
+        <div class="rescue-text-side">
+            <h6 class="text-uppercase tracking-widest text-gold mb-3">Live Response</h6>
+            <h2 class="display-3 fw-bold mb-4">Rescue Track</h2>
+            <p class="lead text-muted mb-5">Our rapid-response framework ensures that every distressed colony is tracked and transitioned within 24 hours of first contact. We prioritize the biological clock of the swarm above all else.</p>
+            <a href="services.html" class="btn btn-primary rounded-pill px-5">The Methodology</a>
+        </div>
+        <div class="rescue-img-side">
+            <img src="assets/images/bee_swarm_rescue_action_1775153333852.png" alt="Rescue Action">
+        </div>
+    </section>
+
+    <!-- SECTION 2: RESILIENCE FAN (Fanned Cards) -->
+    <section class="resilience-fan home2-section">
+        <div class="fan-bg" style="background-image: url('assets/images/honeycomb_medical_structure_1775153350985.png');"></div>
+        <div class="container position-relative z-2">
+            <div class="text-center mb-5 pb-5">
+                <h2 class="display-4 text-white fw-bold">Built for Resilience</h2>
+            </div>
+            <div class="fan-container">
+                <div class="fan-card">
+                    <h3 class="mb-4">Structural extraction</h3>
+                    <p class="opacity-75">Precision removal from residential frameworks using thermal mapping and non-invasive extraction tools.</p>
+                </div>
+                <div class="fan-card">
+                    <h3 class="mb-4">Ecological Transit</h3>
+                    <p class="opacity-75">Safe-climate transport systems that maintain the hive's internal temperature throughout the journey.</p>
+                </div>
+                <div class="fan-card">
+                    <h3 class="mb-4">Habitat Integration</h3>
+                    <p class="opacity-75">Strategic placement in certified organic sanctuaries where the colony is monitored for long-term health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SANCTUARY LIFE (Cinematic Wipe) -->
+    <section class="sanctuary-life-module home2-section">
+        <div class="sanctuary-life-img">
+            <img src="assets/images/bee_pollinating_macro_natural_1775153366722.png" alt="Sanctuary Life">
+        </div>
+        <div class="sanctuary-life-content">
+            <h2 class="display-4 fw-bold mb-4">Harmony in Motion</h2>
+            <p class="fs-5 text-muted mb-5">Witness the quiet labor of conservation. In our sanctuaries, bees resume their vital work in environments designed to mirror their native habitats, protected from metropolitan stressors and industrial toxins.</p>
+            <a href="gallery.html" class="btn btn-outline-primary rounded-pill px-5">View The Life</a>
+        </div>
+    </section>
+
+    <!-- SECTION 4: INNOVATIVE ETHOS (Abstract Expansion) -->
+    <section class="innovated-ethos-centered home2-section">
+        <div class="ethos-bg-glow"></div>
+        <div class="ethos-content container">
+            <h6 class="text-uppercase text-gold tracking-widest mb-4">The Future Path</h6>
+            <h2 class="ethos-heading">Innovative Ethos</h2>
+            <p class="fs-4 text-muted mb-5 mx-auto" style="max-width: 800px;">We are pioneering the next era of apicultural services. Our facilities are centers of learning where architectural precision meets biological necessity, creating the blueprint for a bee-safe world.</p>
+            <div class="d-flex justify-content-center">
+                <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Engage Our Vision</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 5: ARTISAN CARE (Horizontal Slide) -->
+    <section class="artisan-care home2-section">
+        <div class="artisan-img-block">
+            <img src="assets/images/artisan_honey_extraction_1775153557723.png" alt="Artisan Care">
+        </div>
+        <div class="artisan-text-block">
+            <div class="d-flex flex-column gap-2 mb-4">
+                <div style="width: 40px; height: 2px; background: var(--primary-gold);"></div>
+                <h6 class="text-uppercase tracking-widest text-gold mb-0">Traditional Mastery</h6>
+            </div>
+            <h2 class="display-3 fw-bold mb-4">Artisan Extraction</h2>
+            <p class="lead text-muted mb-5">We honor the ancient relationship between human and hive. Our extraction process is a slow, manual art form that preserves the complex floral profiles and nutritional integrity of the honey, ensuring the colony remains robust and undisturbed.</p>
+            <div class="d-flex flex-column gap-3 mb-5">
+                <div class="p-4 rounded-4 border border-light" style="background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);">
+                    <h5 class="fw-bold mb-2">Cold-Press Integrity</h5>
+                    <p class="text-muted mb-0 small">Maintaining the structural purity of every golden drop through thermal neutrality.</p>
+                </div>
+                <div class="p-4 rounded-4 border border-light" style="background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);">
+                    <h5 class="fw-bold mb-2">Artisan Heritage</h5>
+                    <p class="text-muted mb-0 small">Hand-guided techniques passed through generations of master rescuers.</p>
+                </div>
+            </div>
+            <a href="about.html" class="btn btn-secondary rounded-pill px-5 py-3 fw-bold">The Artisan Path</a>
+        </div>
+    </section>
+
+    <!-- SECTION 6: REGIONAL LANDSCAPE (Global Vision) -->
+    <section class="regional-landscape-module home2-section">
+        <div class="landscape-bg">
+            <img src="assets/images/global_nature_landscape_visionary_1775153575946.png" alt="Global Landscape">
+        </div>
+        <div class="landscape-content container">
+            <div class="mx-auto mb-5" style="width: 1px; height: 100px; background: linear-gradient(to bottom, var(--primary-gold), transparent);"></div>
+            <h2 class="landscape-heading">Global Biome Impact</h2>
+            <p class="fs-4 opacity-75 mb-5 mx-auto" style="max-width: 800px;">Our vision extends beyond the urban hive. We are re-engineering entire bioregions to support the next era of pollination, creating a globally connected network of sanctuaries that thrive in resonance with modern architecture.</p>
+            <div class="row g-4 justify-content-center mb-5 pb-5">
+                <div class="col-md-3">
+                    <h4 class="fw-bold text-gold mb-2">120+</h4>
+                    <p class="small text-uppercase tracking-wider">Sanctuaries</p>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="fw-bold text-gold mb-2">50k+</h4>
+                    <p class="small text-uppercase tracking-wider">Acres Protected</p>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="fw-bold text-gold mb-2">Global</h4>
+                    <p class="small text-uppercase tracking-wider">Reach</p>
+                </div>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold">Scale the Vision</a>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="brand-logo mb-4 text-white">
+                        <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
+                    </a>
+                    <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="services.html" class="footer-link">Services</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="blog.html" class="footer-link">Latest Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <h5 class="footer-title">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Swarm Removal</a></li>
+                        <li><a href="#" class="footer-link">Hive Extraction</a></li>
+                        <li><a href="#" class="footer-link">Structural Repair</a></li>
+                        <li><a href="#" class="footer-link">Bee Proofing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="text-muted">Stay updated with bee conservation tips.</p>
+                    <div class="input-group mt-4">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-muted mb-0">© 2026 BeeSafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // ULTRA-PREMIUM CINEMATIC HERO ENGINE
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('pollenCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouseX = 0;
+            let mouseY = 0;
+
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() { this.init(); }
+                init() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 0.6 - 0.3;
+                    this.speedY = Math.random() * 0.6 - 0.3;
+                    this.opacity = Math.random() * 0.7 + 0.2;
+                }
+                update() {
+                    this.x += this.speedX + (mouseX * 0.05);
+                    this.y += this.speedY + (mouseY * 0.05);
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(245, 179, 1, ${this.opacity})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = "rgba(245, 179, 1, 0.5)";
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) - 0.5;
+                mouseY = (e.clientY / window.innerHeight) - 0.5;
+
+                const bg = document.getElementById('hero-parallax-bg');
+                if (bg) {
+                    // Elevated Parallax Shift
+                    bg.style.transform = `scale(1.2) translate(${mouseX * -60}px, ${mouseY * -60}px)`;
+                }
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+
+        // High-Prestige Reveal Observer for Home 2 sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const h2Observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        h2Observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.home2-section, .animate-on-scroll').forEach(section => h2Observer.observe(section));
+        });
+    </script>
+</body>
+</html>

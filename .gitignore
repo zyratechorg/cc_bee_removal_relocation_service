@@ -1,0 +1,25 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and databases
+*.log
+*.sqlite
+
+# Local configuration
+.env
+.env.local
+
+# Build outputs
+node_modules/
+dist/
+build/
+.next/
+.cache/
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+.gemini/
