@@ -22,6 +22,16 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
+            padding-top: 80px;
+        }
+
+        @media (max-width: 991px) {
+            .hero-1 {
+                padding-top: 120px;
+                padding-bottom: 60px;
+                height: auto;
+                min-height: 100vh;
+            }
         }
 
         /* Full Transparency: Raw Background Reveal */
@@ -162,9 +172,7 @@
                 <div class="d-flex gap-4 align-items-center flex-nowrap">
                     <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
                     <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
-                    <div class="form-check form-switch p-0 m-0">
-                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
-                    </div>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-translate"></i></button>
                 </div>
             </div>
             <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
@@ -212,24 +220,24 @@
             <div class="row g-4 mt-4">
                 <!-- SERVICE TILES WITH IMAGES ONLY (REMOVED ICONS) -->
                 <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.1s;">
-                    <div class="card h-100 border-0 p-4 shadow-sm" style="background: var(--card-bg);">
-                        <img src="assets/images/relocation.png" class="service-img-thumb" alt="Relocation">
+                    <div class="card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/relocation.png" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0" alt="Relocation">
                         <h3>Hive Relocation</h3>
                         <p class="text-muted">Gently moving entire colonies to sustainable natural habitats where they can thrive.</p>
                         <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.2s;">
-                    <div class="card h-100 border-0 p-4 shadow-sm" style="background: var(--card-bg);">
-                        <img src="assets/images/rescue.png" class="service-img-thumb" alt="Rescue">
+                    <div class="card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/rescue.png" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0" alt="Rescue">
                         <h3>Emergency Swarm</h3>
                         <p class="text-muted">Rapid response for unexpected swarms in residential or commercial areas.</p>
                         <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.3s;">
-                    <div class="card h-100 border-0 p-4 shadow-sm" style="background: var(--card-bg);">
-                        <img src="assets/images/hero.png" class="service-img-thumb" alt="Prevention">
+                    <div class="card h-100 border-0 p-4 shadow-sm text-center text-lg-start" style="background: var(--card-bg);">
+                        <img src="assets/images/hero.png" class="service-img-thumb mb-4 d-block mx-auto ms-lg-0" alt="Prevention">
                         <h3>Prevention</h3>
                         <p class="text-muted">Structural sealing and eco-friendly deterrents to prevent future hives.</p>
                         <a href="services.html" class="mt-auto text-decoration-none fw-bold text-gold">Learn More <i class="bi bi-arrow-right"></i></a>
@@ -243,17 +251,17 @@
     <section class="py-5 section-theme-alt">
         <div class="container py-5">
             <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0 animate-on-scroll">
+                <div class="col-lg-6 mb-5 mb-lg-0 animate-on-scroll text-center text-lg-start">
                     <h2 class="display-5 mb-4">Why we save them</h2>
                     <p class="fs-5 opacity-75 mb-4">Bees are responsible for 1 in every 3 bites of food we eat. Using chemicals to kill them is not just inhumane—it's ecologically damaging.</p>
-                    <ul class="list-unstyled">
+                    <ul class="list-unstyled d-inline-flex flex-column align-items-start text-start">
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Natural Ecosystem Balance</li>
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Food Security Support</li>
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Organic Biodiversity</li>
                     </ul>
                 </div>
                 <div class="col-lg-6 animate-on-scroll">
-                    <div class="position-relative p-4 rounded-4" style="background: rgba(255, 253, 247, 0.05); backdrop-filter: blur(10px);">
+                    <div class="position-relative p-2 p-md-4 rounded-4" style="background: rgba(255, 253, 247, 0.05); backdrop-filter: blur(10px);">
                         <img src="assets/images/relocation.png" class="img-fluid rounded-4 shadow-lg" alt="Relocation process">
                         <div class="position-absolute bottom-0 end-0 p-3 m-3 bg-white text-dark rounded-3 shadow">
                             <span class="d-block fw-bold fs-2 text-gold">12,400+</span>
@@ -269,11 +277,11 @@
     <section class="sanctuary-module bee-section animate-on-scroll">
         <div class="container">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6">
+                <div class="col-lg-6 text-center text-lg-start">
                     <h6 class="text-uppercase tracking-widest text-gold mb-3">Our Sanctuary</h6>
                     <h2 class="display-3 fw-bold mb-4">The Sanctuary</h2>
                     <p class="fs-5 text-muted mb-5">Vast sun-drenched meadows dedicated to the silent rhythms of pollination. Here, every relocated colony finds a permanent, chemical-free harbor amongst the wildflowers.</p>
-                    <div class="d-flex gap-4">
+                    <div class="d-flex gap-4 justify-content-center justify-content-lg-start">
                         <a href="about.html" class="btn btn-primary rounded-pill px-5">Explore Nature</a>
                     </div>
                 </div>
@@ -346,11 +354,16 @@
     <footer>
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <a href="index.html" class="brand-logo mb-4 text-white">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
                         <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
                     </a>
                     <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
                 </div>
                 <div class="col-lg-3 col-md-6 text-center">
                     <h5 class="footer-title">Quick Links</h5>

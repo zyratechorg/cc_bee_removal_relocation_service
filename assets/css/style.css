@@ -53,6 +53,17 @@ footer p {
     --hover-overlay: rgba(244, 180, 0, 0.15);
 }
 
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, 
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
 /* --- BASE STYLES --- */
 html, body {
     overflow-x: hidden !important;
@@ -148,6 +159,21 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(244, 180, 0, 0.3);
     color: var(--secondary-brown);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-gold) !important;
+    color: var(--primary-gold) !important;
+    background: transparent !important;
+    font-weight: 600;
+    transition: var(--transition-base);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-gold) !important;
+    color: var(--secondary-brown) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(244, 180, 0, 0.2);
 }
 
 .btn-secondary {
@@ -483,6 +509,28 @@ footer .form-control {
 footer .form-control::placeholder {
     color: var(--text-muted) !important;
     opacity: 0.5;
+}
+
+.footer-social-link {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: var(--transition-base);
+    font-size: 1.1rem;
+}
+
+.footer-social-link:hover {
+    background-color: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: var(--secondary-brown) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(244, 180, 0, 0.3);
 }
 
 .back-to-top {
@@ -978,7 +1026,8 @@ main {
     z-index: 2;
     margin-left: auto;
     margin-right: 10%;
-    background: rgba(255, 253, 247, 0.9);
+    background: var(--card-bg);
+    opacity: 0.95;
     padding: var(--sp-64);
     border-radius: 40px;
     box-shadow: 0 40px 100px rgba(0,0,0,0.15);
@@ -988,9 +1037,13 @@ main {
     transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1) 1s;
 }
 
+.sanctuary-life-content h2 {
+    color: var(--text-color);
+}
+
 .sanctuary-life-module.revealed .sanctuary-life-content {
     transform: translateX(0);
-    opacity: 1;
+    opacity: 0.95;
 }
 
 /* 4. Innovative Ethos Centered (Abstract expansion) */
@@ -1028,7 +1081,7 @@ main {
 .ethos-heading {
     font-size: 5rem;
     font-weight: 700;
-    color: var(--secondary-brown);
+    color: var(--text-color);
     margin-bottom: 40px;
     opacity: 0;
     transform: scale(0.9);
@@ -1636,10 +1689,15 @@ main {
 }
 
 @media (max-width: 991px) {
-    .sanctuary-triptych { height: 450px; border-radius: 30px; }
-    .sanctuary-overlay-content { left: 30px; bottom: 30px; right: 30px; }
-    .sanctuary-stats { gap: 30px; overflow-x: auto; padding-bottom: 10px; }
-    .sanctuary-stat-item h4 { font-size: 1.8rem; }
+    .sanctuary-triptych { height: 480px; border-radius: 30px; }
+    .sanctuary-overlay-content { left: 20px; bottom: 20px; right: 20px; top: auto; overflow: visible; text-align: center; }
+    .sanctuary-overlay-content h6 { font-size: 0.65rem; margin-bottom: 8px !important; }
+    .sanctuary-overlay-content h2 { font-size: 1.6rem !important; margin-bottom: 10px !important; }
+    .sanctuary-overlay-content p { font-size: 0.82rem !important; max-width: 100% !important; }
+    .sanctuary-stats { gap: 16px; overflow-x: hidden; flex-wrap: wrap; justify-content: center; padding-bottom: 0; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+    .sanctuary-stat-item { text-align: center; min-width: 70px; }
+    .sanctuary-stat-item h4 { font-size: 1.3rem; margin-bottom: 2px; }
+    .sanctuary-stat-item p { font-size: 0.6rem; }
 }
 
 /* --- PRICING UNIQUE SECTIONS DESIGN SYSTEM --- */
@@ -2230,6 +2288,19 @@ main {
     .display-1, .display-2, .display-3 { font-size: 2rem !important; }
     .precision-title { font-size: 2.2rem !important; }
     .btn { width: 100% !important; margin-bottom: 10px; }
+    .input-group .btn { width: auto !important; margin-bottom: 0 !important; }
     .d-flex.gap-3 { flex-direction: column; width: 100%; }
+    footer .d-flex.gap-3 { flex-direction: row !important; align-items: center; justify-content: center !important; }
+    .footer-social-link { width: 44px !important; height: 44px !important; }
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        width: 45px !important;
+        height: 45px !important;
+        bottom: 20px !important;
+        right: 20px !important;
+        font-size: 1.2rem !important;
+    }
 }
 }

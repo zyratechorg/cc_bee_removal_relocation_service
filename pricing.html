@@ -43,7 +43,7 @@
         .price-value {
             font-size: 4rem;
             font-weight: 700;
-            color: var(--secondary-brown);
+            color: var(--text-color);
             margin: 24px 0;
             display: flex;
             align-items: center;
@@ -65,7 +65,41 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            color: var(--text-muted);
+            color: var(--text-color);
+        }
+
+        /* Dark theme fixes for pricing cards */
+        [data-theme="dark"] .pricing-card h4 {
+            color: #FDEFD6;
+        }
+        [data-theme="dark"] .pricing-card p.text-muted {
+            color: #C4AA94 !important;
+        }
+        [data-theme="dark"] .pricing-card .btn-outline-secondary {
+            color: #FDEFD6 !important;
+            border-color: rgba(253, 239, 214, 0.4) !important;
+        }
+        [data-theme="dark"] .pricing-card .btn-outline-secondary:hover {
+            background: rgba(253, 239, 214, 0.1) !important;
+            border-color: rgba(253, 239, 214, 0.7) !important;
+        }
+
+        /* Estimator result card — theme-aware */
+        .estimator-result-card {
+            background: #FFFFFF;
+            color: #2B1D13;
+        }
+        [data-theme="dark"] .estimator-result-card {
+            background: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid rgba(253, 239, 214, 0.15);
+        }
+        [data-theme="dark"] .estimator-result-card h4,
+        [data-theme="dark"] .estimator-result-card .text-muted {
+            color: #A38C7A !important;
+        }
+        [data-theme="dark"] .estimator-result-card #total-price {
+            color: var(--text-color) !important;
         }
 
         /* ESTIMATOR */
@@ -92,18 +126,65 @@
             margin-bottom: 80px !important;
         }
 
-        @media (min-width: 992px) {
-            .pricing-card.featured {
-                transform: scale(1.05);
-                z-index: 2;
-            }
+        /* PRICING TOGGLE REFINEMENT */
+        .pricing-toggle-wrap {
+            display: inline-flex;
+            background: rgba(43, 29, 19, 0.05);
+            padding: 6px;
+            border-radius: 100px;
+            gap: 8px; /* Remove touching */
+            border: 1px solid var(--border-color);
         }
-        
+
+        [data-theme="dark"] .pricing-toggle-wrap {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(253, 239, 214, 0.1);
+        }
+
+        .toggle-btn {
+            border: 1px solid transparent;
+            transition: var(--transition-base);
+        }
+
+        .toggle-btn.inactive {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color) !important;
+        }
+
+        [data-theme="dark"] .toggle-btn.inactive {
+            border-color: rgba(253, 239, 214, 0.2);
+            color: #A38C7A !important;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-gold);
+            color: var(--secondary-brown) !important;
+            border-color: var(--primary-gold);
+            font-weight: 700;
+        }
+
         @media (max-width: 991px) {
             .pricing-card.featured {
                 transform: scale(1.01);
                 margin: 20px 0;
                 z-index: 1;
+            }
+            .feature-list {
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .feature-list li {
+                width: 100%;
+                justify-content: flex-start;
+                align-items: center;
+                flex-wrap: nowrap;
+                text-align: left;
+            }
+            .feature-list li i {
+                flex-shrink: 0;
+                line-height: 1;
             }
         }
     </style>
@@ -176,9 +257,7 @@
                 <div class="d-flex gap-4 align-items-center flex-nowrap">
                     <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
                     <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
-                    <div class="form-check form-switch p-0 m-0">
-                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
-                    </div>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-translate"></i></button>
                 </div>
             </div>
             <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
@@ -191,9 +270,9 @@
                 <h6 class="text-uppercase tracking-wide mb-3" style="color: var(--primary-gold);">Simple & Fair</h6>
                 <h2 class="display-3">Humane Solutions for Every Need</h2>
                 <div class="d-flex justify-content-center mt-4">
-                    <div class="btn-group p-1 bg-color rounded-pill" style="background: rgba(43,29,19,0.05);">
-                        <button class="btn btn-primary rounded-pill px-4">Residential</button>
-                        <button class="btn btn-transparent text-muted rounded-pill px-4">Commercial</button>
+                    <div class="pricing-toggle-wrap shadow-sm">
+                        <button class="btn rounded-pill px-4 toggle-btn active">RESIDENTIAL</button>
+                        <button class="btn rounded-pill px-4 toggle-btn inactive">Commercial</button>
                     </div>
                 </div>
             </div>
@@ -267,7 +346,7 @@
                         </div>
                     </div>
                     <div class="col-lg-5 offset-lg-1">
-                        <div class="p-5 rounded-4 bg-white text-dark text-center shadow-lg">
+                        <div class="p-5 rounded-4 estimator-result-card text-center shadow-lg">
                             <h4 class="mb-3 text-muted">Estimated Total</h4>
                             <div class="display-2 fw-bold mb-4" id="total-price">$0</div>
                             <p class="small text-muted mb-5">Includes basic structural repair & relocate.</p>
@@ -365,11 +444,16 @@
     <footer>
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <a href="index.html" class="brand-logo mb-4 text-white">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
                         <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
                     </a>
                     <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
                 </div>
                 <div class="col-lg-3 col-md-6 text-center">
                     <h5 class="footer-title">Quick Links</h5>

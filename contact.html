@@ -15,6 +15,133 @@
         .contact-page { padding-top: 80px; padding-bottom: 100px; }
         .form-control:focus { border-color: var(--primary-gold); box-shadow: none; }
         .contact-info { padding: 48px; border-radius: 20px; background: var(--secondary-brown); color: #fff; }
+
+        /* Dark theme: form card & inputs */
+        [data-theme="dark"] .contact-page .col-lg-7 > div {
+            background: #1A120D !important;
+            border-color: rgba(253, 239, 214, 0.12) !important;
+        }
+        [data-theme="dark"] .contact-page h2 {
+            color: #FDEFD6 !important;
+        }
+        [data-theme="dark"] .contact-page .form-label {
+            color: #C4AA94 !important;
+        }
+        [data-theme="dark"] .contact-page .form-control {
+            background-color: #251810 !important;
+            border-color: rgba(253, 239, 214, 0.15) !important;
+            color: #FDEFD6 !important;
+        }
+        [data-theme="dark"] .contact-page .form-control::placeholder {
+            color: rgba(253, 239, 214, 0.35) !important;
+        }
+        [data-theme="dark"] .contact-page .form-control:focus {
+            background-color: #2e1f14 !important;
+            border-color: var(--primary-gold) !important;
+            color: #FDEFD6 !important;
+            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.15) !important;
+        }
+
+        @media (max-width: 767px) {
+            .contact-info {
+                padding: 32px 24px;
+                text-align: center;
+            }
+            .contact-info h2 {
+                font-size: 2rem;
+            }
+            .contact-info .d-flex.gap-4 {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px !important;
+            }
+            .contact-info .d-flex.gap-4 > div {
+                text-align: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 {
+                justify-content: center;
+                flex-direction: row !important;
+                flex-wrap: nowrap;
+                padding-top: 24px !important;
+                margin-top: 24px !important;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 a {
+                width: 48px !important;
+                height: 48px !important;
+                min-width: 48px;
+                flex-shrink: 0;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+            }
+            /* Send us a Message form — mobile fix */
+            .contact-page .col-lg-7 > div {
+                padding: 24px 20px !important;
+                border-radius: 20px !important;
+            }
+            .contact-page .col-lg-7 h2 {
+                font-size: 1.5rem;
+                margin-bottom: 24px !important;
+            }
+            .contact-page .row.gy-4 .col-md-6 {
+                width: 100%;
+            }
+        }
+
+        /* Tablet: Center the "Talk to the Hivers" contact info section */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .contact-info {
+                text-align: center;
+            }
+            .contact-info .d-flex.gap-4 {
+                justify-content: center;
+                align-items: center;
+            }
+            .contact-info .d-flex.gap-4 > div {
+                text-align: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 {
+                justify-content: center;
+            }
+            .contact-info .mt-5.pt-5.d-flex.gap-3 a {
+                width: 48px !important;
+                height: 48px !important;
+                min-width: 48px;
+                flex-shrink: 0;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 50% !important;
+            }
+        }
+
+        /* Select dropdown overflow fix — mobile & tablet */
+        @media (max-width: 991px) {
+            /* Fix Bootstrap row negative margins causing content to exceed card width */
+            .contact-page form .row {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .contact-page form .row > * {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            /* Constrain form card so select dropdown has correct reference width */
+            .contact-page .col-lg-7 > div {
+                overflow-x: hidden;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            /* Force select to full width of its column, no overflow */
+            .contact-page .form-select {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -85,9 +212,7 @@
                 <div class="d-flex gap-4 align-items-center flex-nowrap">
                     <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
                     <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
-                    <div class="form-check form-switch p-0 m-0">
-                        <input class="form-check-input ms-0" type="checkbox" id="rtl-toggle-off" style="cursor: pointer; width: 40px; height: 20px;">
-                    </div>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-translate"></i></button>
                 </div>
             </div>
             <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
@@ -98,12 +223,7 @@
     <section class="py-5 text-center text-white d-flex align-items-center justify-content-center animate-on-scroll" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/images/home_honeycomb_texture_1775154706553.png') center/cover no-repeat; min-height: 350px; padding-top: 140px !important;">
         <div class="container">
             <h1 class="display-3 fw-bold mb-3" style="text-shadow: 0 4px 15px rgba(0,0,0,0.5);">Get in Touch</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                    <li class="breadcrumb-item"><a href="index.html" class="text-white opacity-50 text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-gold" aria-current="page">Contact</li>
-                </ol>
-            </nav>
+            
         </div>
     </section>
 
@@ -149,20 +269,15 @@
                             <div class="row gy-4">
                                 <div class="col-md-6">
                                     <label class="form-label small text-muted text-uppercase fw-bold">Full Name</label>
-                                    <input type="text" class="form-control py-3" placeholder="John Doe">
+                                    <input type="text" class="form-control py-3" placeholder="Your Full Name">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small text-muted text-uppercase fw-bold">Email Address</label>
-                                    <input type="email" class="form-control py-3" placeholder="john@bee.com">
+                                    <input type="email" class="form-control py-3" placeholder="email@example.com">
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small text-muted text-uppercase fw-bold">Subject</label>
-                                    <select class="form-select py-3">
-                                        <option>Request Relocation</option>
-                                        <option>Report a Swarm</option>
-                                        <option>Educational Inquiry</option>
-                                        <option>General Support</option>
-                                    </select>
+                                    <input type="text" class="form-control py-3" placeholder="e.g. Request Relocation, Report a Swarm...">
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small text-muted text-uppercase fw-bold">Your Message</label>
@@ -191,19 +306,19 @@
                 <div class="col-lg-5 offset-lg-1">
                     <div class="row g-4">
                         <div class="col-12">
-                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                            <div class="p-4 rounded-4" style="background: var(--card-bg); border: 1px solid var(--border-color);">
                                 <h4 class="fw-bold mb-1">2-Hour Initial Assessment</h4>
                                 <p class="text-muted small mb-0">Direct remote evaluation of every report within two business hours of registry.</p>
                             </div>
                         </div>
                         <div class="col-12">
-                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                            <div class="p-4 rounded-4" style="background: var(--card-bg); border: 1px solid var(--border-color);">
                                 <h4 class="fw-bold mb-1">24-Hour Final Relocation</h4>
                                 <p class="text-muted small mb-0">Successful transition of major colonies to sanctuary biomes within one full day.</p>
                             </div>
                         </div>
                         <div class="col-12">
-                            <div class="p-4 rounded-4 border border-light" style="background: var(--card-bg);">
+                            <div class="p-4 rounded-4" style="background: var(--card-bg); border: 1px solid var(--border-color);">
                                 <h4 class="fw-bold mb-1">99% Survival Standard</h4>
                                 <p class="text-muted small mb-0">An unwavering commitment to the biological safety of every rescued pollinator.</p>
                             </div>
@@ -266,11 +381,16 @@
     <footer>
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <a href="index.html" class="brand-logo mb-4 text-white">
+                <div class="col-lg-3 col-md-6 text-center text-lg-start">
+                    <a href="index.html" class="brand-logo mb-4 text-white justify-content-center justify-content-lg-start">
                         <i class="bi bi-hexagon-fill text-gold"></i> BeeSafe
                     </a>
                     <p class="text-muted">Dedicated to the humane rescue and relocation of honey bees across the country.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="#" class="footer-social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-link" title="Twitter X"><i class="bi bi-twitter-x"></i></a>
+                    </div>
                 </div>
                 <div class="col-lg-3 col-md-6 text-center">
                     <h5 class="footer-title">Quick Links</h5>
