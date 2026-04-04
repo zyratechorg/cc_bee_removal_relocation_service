@@ -461,6 +461,22 @@
             transform: translateX(5px);
             color: #ff4d4d !important;
         }
+
+        /* Static Dashboard Icons (Notifications) */
+        .dashboard-action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            cursor: default;
+            transition: var(--transition-base);
+        }
     </style>
 </head>
 
@@ -519,10 +535,10 @@
         <header class="dashboard-header animate-on-scroll">
             <h2 class="fw-bold">User Dashboard</h2>
             <div class="d-flex align-items-center gap-2">
-                <button class="theme-toggle position-relative" title="Notifications">
+                <div class="dashboard-action-btn position-relative" title="Notifications">
                     <i class="bi bi-bell-fill"></i>
                     <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-2 border-dark rounded-circle" style="margin-left: -10px; margin-top: 10px;"></span>
-                </button>
+                </div>
                 <button class="theme-toggle" title="Toggle Theme">
                     <i class="bi bi-moon-fill"></i>
                 </button>

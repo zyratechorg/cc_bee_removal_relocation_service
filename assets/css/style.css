@@ -406,8 +406,8 @@ header {
     transition: var(--transition-base);
 }
 
-.offcanvas-link:hover {
-    color: var(--primary-gold);
+.offcanvas-link:hover, .offcanvas-link.active {
+    color: var(--primary-gold) !important;
     padding-left: 12px;
 }
 
@@ -1987,11 +1987,21 @@ main {
 
     /* Home 2 Hero Specific */
     .hexagon-reveal {
+        position: relative !important;
         width: 100% !important;
-        height: 50% !important;
+        height: 60vh !important;
+        min-height: 400px !important;
         top: 0 !important;
         clip-path: none !important;
-        opacity: 0.5 !important;
+        opacity: 1 !important;
+        margin-bottom: 48px !important;
+        z-index: 1 !important;
+    }
+
+    .hero-2 {
+        padding-top: 120px !important;
+        height: auto !important;
+        min-height: auto !important;
     }
 
 @media (max-width: 1199px) {
