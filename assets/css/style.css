@@ -44,14 +44,15 @@ footer p {
 }
 
 [data-theme="dark"] {
-    /* --- DARK MODE --- */
-    --bg-color: #0F0B08;
-    --card-bg: #1A120D;
-    --text-color: #FDEFD6;
-    --text-muted: #A38C7A;
-    --border-color: rgba(253, 239, 214, 0.1);
-    --hover-overlay: rgba(244, 180, 0, 0.15);
+    /* --- DARK MODE (STRICT BLACK & GREY) --- */
+    --bg-color: #0c0c0c;
+    --card-bg: #1e1e1e;
+    --text-color: #f8f8f8;
+    --text-muted: #b0b0b0;
+    --border-color: rgba(255, 255, 255, 0.15);
+    --hover-overlay: rgba(244, 180, 0, 0.2);
 }
+
 
 [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, 
 [data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
@@ -193,6 +194,42 @@ h1, h2, h3, h4, h5, h6 {
     color: #FFFFFF;
 }
 
+/* Global Internal Hero (Services, Pricing, Gallery) */
+.internal-hero {
+    position: relative;
+    padding: 180px 0 100px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #FFF;
+    overflow: hidden;
+    text-align: center;
+}
+
+.internal-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(15, 11, 8, 0.88), rgba(15, 11, 8, 0.75));
+    z-index: 1;
+}
+
+.internal-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.internal-hero h1 {
+    font-weight: 800 !important;
+    letter-spacing: -2px !important;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    color: #FFF !important;
+}
+
+
 /* --- HEADER / NAVBAR --- */
 header {
     background-color: var(--card-bg);
@@ -204,6 +241,11 @@ header {
     z-index: 1001;
     border-bottom: 1px solid var(--border-color);
 }
+
+[data-theme="dark"] header {
+    background-color: #1A120D !important;
+}
+
 
 .header-container {
     display: flex;
@@ -876,7 +918,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, transparent 20%, rgba(15, 11, 8, 0.9) 100%);
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 0%, rgba(15, 11, 8, 1) 100%);
     z-index: 1;
 }
 
@@ -1096,23 +1138,32 @@ main {
 /* 5. Artisan Care (Horizontal Slide + Focus Image) */
 .artisan-care {
     min-height: 100vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     background-color: var(--bg-color);
     overflow: hidden;
     position: relative;
+    width: 100%;
+    padding: var(--sp-64) 5%;
+    gap: var(--sp-64);
 }
 
+
+
 .artisan-img-block {
-    flex: 1;
-    height: 90vh;
-    border-radius: 0 100px 100px 0;
+    grid-column: 1;
+    height: 750px;
+    border-radius: 40px;
     overflow: hidden;
-    box-shadow: 40px 0 100px rgba(0,0,0,0.1);
-    transform: translateX(-150px);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+    transform: translateX(-50px);
     opacity: 0;
     transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 100%;
 }
+
+
 
 .artisan-care.revealed .artisan-img-block {
     transform: translateX(0);
@@ -1126,12 +1177,15 @@ main {
 }
 
 .artisan-text-block {
-    flex: 1;
-    padding: 10vw;
-    transform: scale(0.95);
+    grid-column: 2;
+    padding: 0;
+    transform: translateX(50px);
     opacity: 0;
     transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1) 0.5s;
+    width: 100%;
 }
+
+
 
 .artisan-care.revealed .artisan-text-block {
     transform: scale(1);

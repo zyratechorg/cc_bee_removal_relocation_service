@@ -62,9 +62,10 @@
         .service-card h3, .service-card p { z-index: 2; }
     </style>
 </head>
-<body>
+<body class="bg-light">
 
     <!-- Header -->
+
     <header>
         <div class="container header-container">
             <!-- Left: Brand -->
@@ -93,7 +94,7 @@
                     <i class="bi bi-moon-fill"></i>
                 </button>
                 <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
-                    <i class="bi bi-translate"></i>
+                    <i class="bi bi-arrow-left-right"></i>
                 </button>
                 <div class="nav-separator"></div>
                 <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
@@ -130,7 +131,7 @@
                 <div class="d-flex gap-4 align-items-center flex-nowrap">
                     <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
                     <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
-                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-translate"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
                 </div>
             </div>
             <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
@@ -138,35 +139,41 @@
     </div>
 
     <!-- Services Header -->
-    <main class="services-page" style="padding-top: 160px;">
+    <section class="internal-hero" style="background-image: url('assets/images/scientific_bee_research_1775152603194.png');">
         <div class="container">
-            <div class="text-center mb-5 pb-5 animate-on-scroll">
+            <div class="text-center animate-on-scroll">
                 <h6 class="text-uppercase tracking-widest mb-4 text-gold fw-bold">Professional Support</h6>
-                <h1 class="display-2 mb-4">Humane Services at Scale</h1>
-                <p class="mx-auto fs-5 text-muted mb-5" style="max-width: 700px;">Every relocation is managed with the scientific care and ecological ethics our pollinators deserve. We bridge the gap between human comfort and biological necessity.</p>
+                <h1 class="display-1 mb-4 text-white">Humane Services at Scale</h1>
+                <p class="mx-auto fs-5 text-white-50 mb-5" style="max-width: 700px;">Every relocation is managed with the scientific care and ecological ethics our pollinators deserve. We bridge the gap between human comfort and biological necessity.</p>
                 
                 <!-- Hero Counter Stats (Centered) -->
                 <div class="row g-4 justify-content-center mt-5">
                     <div class="col-6 col-md-3">
-                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
                             <h2 class="display-5 fw-bold text-gold mb-1">12k+</h2>
-                            <p class="text-muted small text-uppercase tracking-widest mb-0">Hives Saved</p>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Hives Saved</p>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
                             <h2 class="display-5 fw-bold text-gold mb-1">500+</h2>
-                            <p class="text-muted small text-uppercase tracking-widest mb-0">Active Experts</p>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Active Experts</p>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="p-4 rounded-4 border border-light h-100" style="background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                        <div class="p-4 rounded-4 border border-white border-opacity-10 h-100" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);">
                             <h2 class="display-5 fw-bold text-gold mb-1">100%</h2>
-                            <p class="text-muted small text-uppercase tracking-widest mb-0">Safe Relocation</p>
+                            <p class="text-white-50 small text-uppercase tracking-widest mb-0">Safe Relocation</p>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <main class="py-5 mt-5">
+        <div class="container">
+
 
             <div class="row g-4 mt-5">
                 <!-- SERVICE TILES WITH IMAGES ONLY -->

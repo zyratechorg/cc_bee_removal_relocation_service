@@ -106,9 +106,27 @@
         }
 
         .dashboard-header h2 {
-            font-size: 1.5rem !important;
+            font-size: 1.4rem !important;
             margin: 0 !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
         }
+
+        .header-profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-gold);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .header-profile-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(244, 180, 0, 0.3);
+        }
+
 
         .stat-card {
             background: var(--card-bg);
@@ -182,9 +200,37 @@
             .dashboard-header {
                 left: 0 !important;
                 width: 100% !important;
-                padding: 12px 16px !important;
+                padding: 10px 12px !important;
                 height: 70px;
+                gap: 8px !important;
             }
+
+            .dashboard-header h2 {
+                font-size: 0.95rem !important;
+                letter-spacing: -0.5px;
+            }
+
+            .theme-toggle, .dashboard-action-btn, .dashboard-close-btn, .hamburger-dash {
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 0.95rem !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .header-profile-img {
+                width: 32px !important;
+                height: 32px !important;
+            }
+
+            .dashboard-header .d-flex {
+                gap: 5px !important;
+                flex-wrap: nowrap !important;
+            }
+
+
 
             .dashboard-sidebar.active {
                 transform: translateX(0) !important;
@@ -333,16 +379,18 @@
 
         /* TEXT CONTRAST FIXES FOR DARK THEME */
         [data-theme="dark"] .text-muted {
-            color: #B5A496 !important;
+            color: #b0b0b0 !important;
             /* Brighter muted text for readability */
         }
 
+
         [data-theme="dark"] .form-select,
         [data-theme="dark"] .form-control {
-            background-color: var(--secondary-brown) !important;
+            background-color: #2a2a2a !important;
             color: #FFF !important;
-            border-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
 
         [data-theme="dark"] .analytics-chart-mock {
             background: rgba(255, 255, 255, 0.05) !important;
@@ -367,57 +415,66 @@
         [data-theme="dark"] .welcome-message h3,
         [data-theme="dark"] .dashboard-header h2,
         [data-theme="dark"] .fw-medium {
-            color: #FDEFD6 !important;
+            color: #f8f8f8 !important;
         }
+
 
         /* Dark theme: outline-secondary buttons */
         [data-theme="dark"] .btn-outline-secondary {
-            color: #C4AA94 !important;
-            border-color: rgba(253, 239, 214, 0.3) !important;
+            color: #b0b0b0 !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
+
         [data-theme="dark"] .btn-outline-secondary:hover {
-            background: rgba(253, 239, 214, 0.1) !important;
-            color: #FDEFD6 !important;
-            border-color: rgba(253, 239, 214, 0.6) !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #FFF !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
         }
+
 
         /* Dark theme: chat send input (bg-light override) */
         [data-theme="dark"] .chat-body p,
         [data-theme="dark"] .chat-body span {
-            color: #FDEFD6 !important;
+            color: #f8f8f8 !important;
         }
+
 
         [data-theme="dark"] input.bg-light {
-            background-color: #251810 !important;
-            color: #FDEFD6 !important;
-            border-color: rgba(253, 239, 214, 0.15) !important;
+            background-color: #1a1a1a !important;
+            color: #f8f8f8 !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
+
         [data-theme="dark"] input.bg-light::placeholder {
-            color: rgba(253, 239, 214, 0.35) !important;
+            color: rgba(255, 255, 255, 0.35) !important;
         }
+
 
         /* Dark theme: table text and background */
         [data-theme="dark"] .table {
             --bs-table-bg: transparent !important;
-            --bs-table-border-color: rgba(253, 239, 214, 0.1) !important;
-            --bs-table-striped-bg: rgba(253, 239, 214, 0.05) !important;
-            --bs-table-hover-bg: rgba(253, 239, 214, 0.07) !important;
-            color: #FDEFD6 !important;
+            --bs-table-border-color: rgba(255, 255, 255, 0.1) !important;
+            --bs-table-striped-bg: rgba(255, 255, 255, 0.05) !important;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.07) !important;
+            color: #f8f8f8 !important;
         }
+
 
         [data-theme="dark"] .table thead th {
-            background-color: rgba(0, 0, 0, 0.15) !important;
-            color: #C4AA94 !important;
-            /* Richer, darker tan for dark theme visibility */
-            border-bottom: 2px solid rgba(253, 239, 214, 0.2) !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: #b0b0b0 !important;
+            /* Lighter text for dark theme visibility */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
         }
 
+
         [data-theme="dark"] .table td {
-            color: #FDEFD6 !important;
-            border-bottom: 1px solid rgba(253, 239, 214, 0.1) !important;
+            color: #f8f8f8 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
         }
+
 
         /* General Table Header Styling (Fixes Light Theme too) */
         .table thead th {
@@ -513,14 +570,6 @@
         </div>
 
         <div class="mt-auto pt-4 border-top border-secondary border-opacity-10">
-            <!-- Profile Section on Top -->
-            <div class="d-flex align-items-center gap-3 p-3 rounded-4 w-100 mb-3" style="background: rgba(var(--primary-gold-rgb, 244, 180, 0), 0.05); border: 1px solid var(--border-color); flex-direction: row !important;">
-                <img src="assets/images/alex_profile_1775279529013.png" alt="Alex" class="rounded-circle" style="width: 44px; height: 44px; min-width: 44px; object-fit: cover; border: 2px solid var(--primary-gold);">
-                <div class="overflow-hidden">
-                    <h6 class="mb-0 fw-bold text-truncate" style="color: var(--text-color); white-space: nowrap;">Alex</h6>
-                    <p class="mb-0 text-muted text-truncate" style="font-size: 0.72rem; white-space: nowrap;">Elite Protector</p>
-                </div>
-            </div>
             <!-- Sign Out Button Below -->
             <a href="login.html" class="sidebar-link text-danger mb-0 signout-btn-centered">
                 <i class="bi bi-box-arrow-left"></i> Sign Out
@@ -532,9 +581,10 @@
     <main class="dashboard-main">
 
         <!-- Top Header Navigation -->
-        <header class="dashboard-header animate-on-scroll">
+        <header class="dashboard-header">
             <h2 class="fw-bold">User Dashboard</h2>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-nowrap">
+
                 <div class="dashboard-action-btn position-relative" title="Notifications">
                     <i class="bi bi-bell-fill"></i>
                     <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-2 border-dark rounded-circle" style="margin-left: -10px; margin-top: 10px;"></span>
@@ -543,8 +593,12 @@
                     <i class="bi bi-moon-fill"></i>
                 </button>
                 <button class="theme-toggle rtl-toggle-btn" title="RTL Switch">
-                    <i class="bi bi-translate"></i>
+                    <i class="bi bi-arrow-left-right"></i>
                 </button>
+                
+                <!-- Profile Image -->
+                <img src="assets/images/alex_profile_1775279529013.png" alt="Profile" class="header-profile-img ms-1">
+
                 <!-- Mobile Sidebar Toggle (3 lines / opens from right) -->
                 <button class="hamburger-dash d-lg-none"
                     onclick="document.getElementById('dashboard-sidebar').classList.add('active')" title="Open Menu">
@@ -552,6 +606,7 @@
                 </button>
             </div>
         </header>
+
 
         <!-- Content Area -->
         <div id="overview-tab" class="tab-content animate-on-scroll">

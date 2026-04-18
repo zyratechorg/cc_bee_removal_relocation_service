@@ -22,17 +22,28 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 80px;
+            justify-content: center;
+            padding-top: 0;
+            overflow: hidden;
         }
+
+        .hero-1 .container {
+            width: 100% !important;
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+        }
+
 
         @media (max-width: 991px) {
             .hero-1 {
-                padding-top: 120px;
+                padding-top: 100px;
                 padding-bottom: 60px;
                 height: auto;
                 min-height: 100vh;
             }
         }
+
 
         /* Full Transparency: Raw Background Reveal */
         .hero-1::before {
@@ -87,6 +98,15 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
+        /* Fixed: Ensure floating bees do not interfere with flex layout */
+        .floating-bee {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            color: var(--primary-gold);
+            opacity: 0.3;
+        }
+
         .hero-title {
             font-size: clamp(3rem, 6vw, 4.8rem);
             font-weight: 700;
@@ -135,7 +155,7 @@
                     <i class="bi bi-moon-fill"></i>
                 </button>
                 <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
-                    <i class="bi bi-translate"></i>
+                    <i class="bi bi-arrow-left-right"></i>
                 </button>
                 <div class="nav-separator"></div>
                 <a href="login.html" class="btn btn-primary btn-sm rounded-pill px-4">Login</a>
@@ -172,7 +192,7 @@
                 <div class="d-flex gap-4 align-items-center flex-nowrap">
                     <a href="dashboard.html" class="theme-toggle p-2" title="Dashboard"><i class="bi bi-grid-fill"></i></a>
                     <button class="theme-toggle p-2" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
-                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-translate"></i></button>
+                    <button class="theme-toggle p-2 rtl-toggle-btn" title="RTL Toggle"><i class="bi bi-arrow-left-right"></i></button>
                 </div>
             </div>
             <a href="login.html" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">Login</a>
@@ -184,19 +204,19 @@
         <div class="hero-tech-layer"></div>        <!-- Darker Overlay for better visibility -->
         <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1;"></div>
         
-        <div class="container position-relative" style="z-index: 2;">
+        <div class="container position-relative" style="z-index: 10;">
             <div class="row justify-content-center">
-                <div class="col-lg-10 text-center">
-                    <div class="mission-status-pill mb-4">
+                <div class="col-lg-12 text-center">
+                    <div class="mission-status-pill mb-4 mx-auto">
                         <span class="status-dot"></span>
-                        <span class="status-text text-uppercase tracking-widest">Scientific Rescue Active: Drone Valley</span>
+                        <span class="status-text text-uppercase tracking-widest text-white">Scientific Rescue Active: Drone Valley</span>
                     </div>
 
-                    <h1 class="hero-title text-white" style="text-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <h1 class="hero-title text-white text-center mb-4 mx-auto" style="text-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 900px;">
                         Preserving <span class="text-gold">Nature</span>,<br>
                         One Bee at a Time.
                     </h1>
-                    <p class="lead mb-5 fs-4 mx-auto" style="max-width: 750px; font-weight: 400; line-height: 1.6; color: #F5F5F5; text-shadow: 0 4px 15px rgba(0,0,0,0.8); opacity: 0.95;">
+                    <p class="lead mb-5 fs-4 mx-auto text-center" style="max-width: 800px; font-weight: 400; line-height: 1.6; color: #F5F5F5; text-shadow: 0 4px 15px rgba(0,0,0,0.8); opacity: 0.95;">
                         Professional, humane bee relocation services that protect your home without harming our most vital pollinators.
                     </p>
                     <div class="d-flex gap-4 flex-wrap align-items-center justify-content-center">
@@ -206,14 +226,17 @@
                 </div>
             </div>
         </div>
+
     </section>
+
 
     <!-- Services Overview -->
     <section class="py-5" id="services">
         <div class="container py-5">
             <div class="text-center mb-5 animate-on-scroll">
                 <h6 class="text-uppercase tracking-widest text-gold mb-3" style="letter-spacing: 2px;">What We Do</h6>
-                <h2 class="display-5">Safe & Humane Solutions</h2>
+                <h2 class="display-3 fw-bold mb-4">Safe & Humane Solutions</h2>
+
                 <div class="mt-3 mx-auto" style="width: 60px; height: 3px; background: var(--primary-gold);"></div>
             </div>
             
@@ -252,7 +275,8 @@
         <div class="container py-5">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0 animate-on-scroll text-center text-lg-start">
-                    <h2 class="display-5 mb-4">Why we save them</h2>
+                    <h2 class="display-3 fw-bold mb-4">Why we save them</h2>
+
                     <p class="fs-5 opacity-75 mb-4">Bees are responsible for 1 in every 3 bites of food we eat. Using chemicals to kill them is not just inhumane—it's ecologically damaging.</p>
                     <ul class="list-unstyled d-inline-flex flex-column align-items-start text-start">
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-gold me-3"></i> Natural Ecosystem Balance</li>
@@ -301,7 +325,8 @@
         </div>
         <div class="precision-info">
             <span class="precision-tag">Methodology</span>
-            <h2 class="precision-title fw-bold">Scientific<br>Precision</h2>
+            <h2 class="display-3 fw-bold mb-4">Scientific<br>Precision</h2>
+
             <p class="fs-5 opacity-75 mb-5" style="max-width: 500px;">Our extraction techniques are informed by macro-cellular research. We analyze hive architecture at a microscopic level to ensure zero colony stress during structural relocations.</p>
             <div>
                 <a href="services.html" class="btn btn-outline-light rounded-pill px-5 py-3">Technical Data</a>
@@ -317,7 +342,8 @@
                     <img src="assets/images/community_apiary_city_1775152622683.png" alt="Urban Apiary">
                 </div>
                 <div class="urban-card-float">
-                    <h2 class="display-5 fw-bold mb-4">Urban Collective</h2>
+                    <h2 class="display-3 fw-bold mb-4">Urban Collective</h2>
+
                     <p class="text-muted fs-5 mb-5">Transforming metropolitan skylines into vertical corridors of life. Our rooftop sanctuaries bridge the gap between architectural innovation and biological necessity.</p>
                     <a href="gallery.html" class="btn btn-primary rounded-pill px-5">City Projects</a>
                 </div>

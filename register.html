@@ -109,17 +109,72 @@
         }
 
         .form-input-group.revealed { opacity: 1; transform: translateY(0); transition: var(--transition-smooth); }
-        .theme-toggle-auth { position: fixed; top: 40px; right: 40px; z-index: 1000; }
-
+        
         .auth-toggles {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            z-index: 20;
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            z-index: 1000;
             display: flex;
             align-items: center;
             gap: 12px;
         }
+
+        .social-login-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--text-muted);
+        }
+
+        .social-login-divider::before,
+        .social-login-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .social-login-divider span {
+            padding: 0 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .social-login-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition-base);
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            background: var(--hover-overlay);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .social-btn {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
 
         @media (max-width: 768px) {
             .auth-container {
@@ -145,16 +200,18 @@
 </head>
 <body>
 
+    <div class="auth-toggles">
+        <button class="theme-toggle" title="Toggle Theme">
+            <i class="bi bi-moon-fill"></i>
+        </button>
+        <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
+            <i class="bi bi-arrow-left-right"></i>
+        </button>
+    </div>
+
     <div class="auth-container">
         <div class="auth-card animate-on-scroll">
-            <div class="auth-toggles">
-                <button class="theme-toggle" title="Toggle Theme">
-                    <i class="bi bi-moon-fill"></i>
-                </button>
-                <button class="theme-toggle rtl-toggle-btn" title="RTL Toggle">
-                    <i class="bi bi-translate"></i>
-                </button>
-            </div>
+
 
             <div class="text-center mb-5">
                 <a href="index.html" class="brand-logo justify-content-center mb-4"><i class="bi bi-hexagon-fill text-gold"></i> BeeSafe</a>
@@ -194,6 +251,20 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold text-uppercase mt-3">Register Now</button>
+
+                <div class="social-login-divider">
+                    <span>Or sign up with</span>
+                </div>
+
+                <div class="social-login-options">
+                    <button type="button" class="social-btn">
+                        <i class="bi bi-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn">
+                        <i class="bi bi-apple"></i> Apple
+                    </button>
+                </div>
+
                 <div class="text-center mt-4">
                     <p class="small text-muted mb-0">Already a member? <a href="login.html" class="auth-link">Sign In</a></p>
                 </div>
